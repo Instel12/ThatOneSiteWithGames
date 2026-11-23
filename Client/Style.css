@@ -174,3 +174,26 @@ button {
 #PreloadStatus {
     color: white;
 }
+
+#DebugButton {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    z-index: 999999999;
+    margin: 0;
+    padding: 0;
+}
+
+#DebugPanel {
+    background-color: #000000b4;
+
+    position: fixed;
+    left: 20px;
+    bottom: 0;
+    width: 1000px;
+    height: 250px;
+
+    z-index: 999999;
+}

@@ -38,7 +38,8 @@ const VeryMeaningfulMessages = [
     "funkey ehh",
     "yuh",
     "dang son, where'd you find this?",
-    "ai will replace all of this"
+    "ai will replace all of this",
+    "woahhcrackers is a w"
 ];
 
 async function Initialize() {
@@ -84,9 +85,10 @@ function LoadWarning() { // ignore that this is kinda cursed looking
             <br>
             Also, please obey rules, however, I can't really stop you.
             <p></p>
-            <button onclick="Agreed = true; LoadHome();">Agree</button>
+            <button onclick="Agreed = true; LoadHome(false);">Agree</button>
             <button onclick="LoadDisagree();">Disagree</button>
             <!-- <br><button onclick="LoadNickEh30(); Agreed = true;">Accept (With Nick Eh 30 Intro)</button> -->
+            <!-- <br><button onclick="LoadHome(true); Agreed = true;">Accept (With Debugging)</button> -->
         </div>
     `;
 }
@@ -111,9 +113,27 @@ function LoadDisagree() {
     `;
 }
 
+let DebugButton;
+let DebugPanel;
+let DebugShowing = false;
+
 let AlreadyPreloaded = false;
-async function LoadHome() {
+async function LoadHome(Debugging) {
     if (!Agreed) return;
+
+    if (!DebugButton && Debugging) {
+        DebugButton = document.createElement("button");
+        DebugButton.id = "DebugButton";
+        DebugButton.onclick = () => {
+            DebugShowing = !DebugShowing;
+            DebugPanel.style.display = DebugShowing ? "block" : "none";
+        };
+        document.body.append(DebugButton);
+
+        DebugPanel = document.createElement("div");
+        DebugPanel.id = "DebugPanel";
+        document.body.append(DebugPanel);
+    }
 
     if (AlreadyPreloaded) {
         DisplayHome();
@@ -166,6 +186,7 @@ async function LoadHome() {
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     DisplayHome();
+    InjectConeAccounts();
 }
 
 function DisplayHome() {
@@ -193,23 +214,26 @@ function DisplayHome() {
 
 async function LoadGame(ContentBase, IndexName) {
     if (!Agreed) return;
+
     const response = await fetch(GameRoot + ContentBase + "/" + IndexName);
     const text = await response.text();
 
-    let finalText;
+    let finalText = text;
+ 
+    if (!text.toLowerCase().includes("<base")) {
+        const BaseContent = `<base href="${GameRoot + ContentBase}/"><script>const CurrentBackend = "${BackendURL}";</script>`;
 
-    finalText = `<script>const CurrentBackend = "${BackendURL}"</script>`
-
-    if (!text.includes("<base") && !text.includes("<!-- Don't generate base -->")) {
-        finalText += `<base href="${GameRoot + ContentBase}/">${text}`;
-    } else {
-        finalText += text;
+        if (text.toLowerCase().includes("<head>")) {
+            finalText = text.replace(/<head>/i, `<head>${BaseContent}`);
+        } else {
+            finalText = BaseContent + text;
+        }
     }
 
     if (ClickerEasteregg < 25) ClickerEasteregg = 0;
 
-    Options.innerHTML = "<a onclick='document.getElementById(`RealIframe`).requestFullscreen();'>[ Fullscreen ]</a>";
-    Content.innerHTML = `<iframe id="RealIframe" srcdoc="${finalText.replace(/"/g, '&quot;').replace("\"BackendURL\"", BackendURL)}"></iframe>`;
+    Options.innerHTML = "<a onclick='document.getElementById(\"RealIframe\").requestFullscreen();'>[ Fullscreen ]</a>";
+    Content.innerHTML = `<iframe id="RealIframe" srcdoc="${finalText.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}"></iframe>`;
 }
 
 function AddGameTemp(ContentBase, IndexName, Title, Icon){
@@ -269,3 +293,18 @@ function DumpStorage() {
 }
 
 window.onload = ()=> Initialize();
+
+// this is pretty bad, ill be remaking it, cone accounts isnt even fully done being made yet
+async function InjectConeAccounts() {
+    // try {
+    //     const Res = await fetch(BackendURL.replace("TOSWG", "ConeAccountsSDK.js"));
+    //     const Text = await Res.text();
+
+    //     eval(Text);
+
+    //     window.ConeAccounts.PromptLogin((token) => {alert(token)});
+    // }
+    // catch (Error) {
+    //     console.error("ConeAccounts Injection Error:", Error);
+    // }
+}

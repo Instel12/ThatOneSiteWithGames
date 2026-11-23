@@ -1361,6 +1361,94 @@
 
             "Base": "Sandboxels",
             "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Escape Road",
+            "Icon": "EscapeRoad/Icon.png",
+            "Author": "AZ Games",
+            "Tags": [
+                "Casual",
+                "Cars",
+                "Survival"
+            ],
+
+            "Base": "EscapeRoad",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Baldi's Basics In Education and Learning",
+            "Icon": "BaldisBasicsInEducationAndLearning/Icon.png",
+            "Author": "Mystman 12",
+            "Tags": [
+                "Horror",
+                "Survival",
+                "Port"
+            ],
+
+            "Base": "BaldisBasicsInEducationAndLearning",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Granny",
+            "Icon": "Granny/Icon.png",
+            "Author": "DVloper",
+            "Tags": [
+                "Horror",
+                "Survival",
+                "Port"
+            ],
+
+            "Base": "Granny",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Raldi",
+            "Icon": "Raldi/Icon.png",
+            "Author": "Zaurzo",
+            "Tags": [
+                "Survival",
+                "Port",
+                "Mature"
+            ],
+
+            "Base": "Raldi",
+            "Index": "index.html"
+        }, 
+        {
+            "Unlisted": false,
+            
+            "Title": "GTA 3",
+            "Icon": "GTA3/Icon.png",
+            "Author": "Rockstar Games",
+            "Tags": [
+                "Port",
+                "Mature"
+            ],
+
+            "Base": "GTA3",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Bendy and the Inc Machine",
+            "Icon": "BendyAndTheIncMachine/Icon.jpg",
+            "Author": "Rockstar Games",
+            "Tags": [
+                "Port",
+                "Horror"
+            ],
+
+            "Base": "BendyAndTheIncMachine",
+            "Index": "index.html"
         }
     ]
 }
