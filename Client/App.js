@@ -16,7 +16,7 @@ const TabMode = true; // I prolly wont release this but you can use it on your l
 if (!localStorage.getItem("TOSWG Ticket")) {
     localStorage.setItem("TOSWG Ticket", crypto.randomUUID());
 }
-const Ticket = localStorage.getItem("TOSWG Ticket");
+let Ticket = localStorage.getItem("TOSWG Ticket");
 let Visitors = -1;
 
 let BackendURL = "";
@@ -28,6 +28,7 @@ const VeryMeaningfulMessages = [
     "oh how i hate shockwaves 🤓",
     "ngl, ur pretty cool",
     "999",
+    "um, im trapped in my head too much",
     "please speed i need this",
     "im top admin in the furry roleplay discord (I'm joking)",
     "i guess bro",
@@ -85,7 +86,7 @@ function LoadWarning() { // ignore that this is kinda cursed looking
             <br>
             Also, please obey rules, however, I can't really stop you.
             <p></p>
-            <button onclick="Agreed = true; LoadHome(false);">Agree</button>
+            <button onclick="Agreed = true; LoadPoll(false);">Agree</button>
             <button onclick="LoadDisagree();">Disagree</button>
             <!-- <br><button onclick="LoadNickEh30(); Agreed = true;">Accept (With Nick Eh 30 Intro)</button> -->
             <!-- <br><button onclick="LoadHome(true); Agreed = true;">Accept (With Debugging)</button> -->
@@ -111,6 +112,70 @@ function LoadDisagree() {
             <p>If you change your mind later, you can come back and agree.</p>
         </div>
     `;
+}
+
+
+async function LoadPoll() {
+    const Res = await fetch(BackendURL + "/Poll");
+    const Poll = await Res.json();
+
+    if (Poll["Question"] == localStorage.getItem("TOSWGLastPoll")){
+        LoadHome(false);
+        return;
+    }
+    else{
+        localStorage.setItem("TOSWGLastPoll", Poll["Question"])
+    }
+
+    Content.innerHTML = `
+        <div class="InfoUI">
+            <h1 style="color:yellow;">[ Poll ]</h1>
+            You have not voted for the newest poll yet!
+            <br>
+            ${Poll["Question"]}
+            <p></p>
+            <button id="PollAnswer0">${Poll["Answers"][0]}</button>
+            <button id="PollAnswer1">${Poll["Answers"][1]}</button>
+            <br><button id="PollSkip">Don't Vote</button>
+        </div>
+    `;
+
+    async function SubmitVote(Answer) {
+        const VoteRes = await fetch(BackendURL + "/Vote", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                Answer: Answer
+            })
+        });
+
+        const Result = await VoteRes.json();
+
+        if (!VoteRes.ok) {
+            alert("failed to submit, all well");
+            return;
+        }
+
+        Content.innerHTML = `
+            <div class="InfoUI">
+                <h1 style="color:yellow;">[ Poll ]</h1>
+                Thanks for voting!
+                <p>${Poll["Question"]}</p>
+                <p>${Poll["Answers"][0]}: ${Result.Votes[0]}</p>
+                <p>${Poll["Answers"][1]}: ${Result.Votes[1]}</p>
+                <button onclick="LoadHome(false); Agreed = true;">Continue</button>
+            </div>
+        `;
+    }
+
+    document.getElementById("PollAnswer0").onclick = () => SubmitVote(0);
+    document.getElementById("PollAnswer1").onclick = () => SubmitVote(1);
+    document.getElementById("PollSkip").onclick = () => {
+        LoadHome(false); 
+        Agreed = true;
+    };
 }
 
 let DebugButton;
@@ -186,7 +251,7 @@ async function LoadHome(Debugging) {
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     DisplayHome();
-    InjectConeAccounts();
+    // InjectConeAccounts();
 }
 
 function DisplayHome() {
@@ -296,15 +361,17 @@ window.onload = ()=> Initialize();
 
 // this is pretty bad, ill be remaking it, cone accounts isnt even fully done being made yet
 async function InjectConeAccounts() {
-    // try {
-    //     const Res = await fetch(BackendURL.replace("TOSWG", "ConeAccountsSDK.js"));
-    //     const Text = await Res.text();
+    try {
+        const Res = await fetch(BackendURL.replace("TOSWG", "ConeAccountsSDK.js"));
+        const Text = await Res.text();
 
-    //     eval(Text);
+        eval(Text);
 
-    //     window.ConeAccounts.PromptLogin((token) => {alert(token)});
-    // }
-    // catch (Error) {
-    //     console.error("ConeAccounts Injection Error:", Error);
-    // }
+        window.ConeAccounts.PromptLogin((token) => {
+            Ticket = token;
+        });
+    }
+    catch (Error) {
+        console.error("ConeAccounts Injection Error:", Error);
+    }
 }
