@@ -17,6 +17,7 @@ if (!localStorage.getItem("TOSWG Ticket")) {
     localStorage.setItem("TOSWG Ticket", crypto.randomUUID());
 }
 let Ticket = localStorage.getItem("TOSWG Ticket");
+let Token = ""; // every chest i see, i've got to open
 let Visitors = -1;
 
 let BackendURL = "";
@@ -116,29 +117,38 @@ function LoadDisagree() {
 
 
 async function LoadPoll() {
-    const Res = await fetch(BackendURL + "/Poll");
-    const Poll = await Res.json();
+    alert("so, i am insanely pissed rn. i corrupted my server meaning i will have to rebuild EVERYTHING.\n\nWhat this means for you is that it will need to wait longer for TOSWG Network and the user counter will not load.\n\nSorry and IDK what else to say.\n\nI hope I will be done by 12/7/2026");
 
-    if (Poll["Question"] == localStorage.getItem("TOSWGLastPoll")){
+    try{
+        const Res = await fetch(BackendURL + "/Poll");
+        const Poll = await Res.json();
+
+        if (Poll["Question"] == localStorage.getItem("TOSWGLastPoll")){
+            LoadHome(false);
+            return;
+        }
+        else{
+            localStorage.setItem("TOSWGLastPoll", Poll["Question"])
+        }
+
+        Content.innerHTML = `
+            <div class="InfoUI">
+                <h1 style="color:yellow;">[ Poll ]</h1>
+                You have not voted for the newest poll yet!
+                <br>
+                ${Poll["Question"]}
+                <p></p>
+                <button id="PollAnswer0">${Poll["Answers"][0]}</button>
+                <button id="PollAnswer1">${Poll["Answers"][1]}</button>
+                <br><button id="PollSkip">Don't Vote</button>
+            </div>
+        `;
+    }
+    catch{
+        alert("Failed to successfully contact TOSWG\nPlease check try again later.")
         LoadHome(false);
         return;
     }
-    else{
-        localStorage.setItem("TOSWGLastPoll", Poll["Question"])
-    }
-
-    Content.innerHTML = `
-        <div class="InfoUI">
-            <h1 style="color:yellow;">[ Poll ]</h1>
-            You have not voted for the newest poll yet!
-            <br>
-            ${Poll["Question"]}
-            <p></p>
-            <button id="PollAnswer0">${Poll["Answers"][0]}</button>
-            <button id="PollAnswer1">${Poll["Answers"][1]}</button>
-            <br><button id="PollSkip">Don't Vote</button>
-        </div>
-    `;
 
     async function SubmitVote(Answer) {
         const VoteRes = await fetch(BackendURL + "/Vote", {
@@ -272,8 +282,12 @@ function DisplayHome() {
     }
 
     Content.classList.add("GridLayout");
-    if (typeof TemporaryLink !== "undefined") Options.innerHTML = TemporaryLink ? `[ ${Visitors} User${Visitors == 1 || Visitors == -1 ? "" : "s"} Online ] <a onclick='alert("Temporary links may shut down without notice!")'>[ Temporary Link ]</a>` : `[ ${Visitors} User${Visitors == 1 || Visitors == -1 ? "" : "s"} Online ]`;
-    else Options.innerHTML = "";
+    var TempOptions = `[ ${Visitors} User${Visitors == 1 || Visitors == -1 ? "" : "s"} Online ]`;
+    // TempOptions += `<a onclick="LoadNetwork();">[ TOSWG Network ]</a>`;
+    if (typeof TemporaryLink !== "undefined") if (TemporaryLink) TempOptions += `<a onclick='alert("Temporary links may shut down without notice!")'>[ Temporary Link ]</a>`;
+    Options.innerHTML = TempOptions;
+
+
     Content.innerHTML = TempContent;
 }
 
@@ -368,7 +382,10 @@ async function InjectConeAccounts() {
         eval(Text);
 
         window.ConeAccounts.PromptLogin((token) => {
-            Ticket = token;
+            Token = token;
+            LoadNetwork();
+        }, () =>{
+            LoadHome(false);
         });
     }
     catch (Error) {
