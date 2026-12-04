@@ -117,7 +117,7 @@ function LoadDisagree() {
 
 
 async function LoadPoll() {
-    alert("so, i am insanely pissed rn. i corrupted my server meaning i will have to rebuild EVERYTHING.\n\nWhat this means for you is that it will need to wait longer for TOSWG Network and the user counter will not load.\n\nSorry and IDK what else to say.\n\nI hope I will be done by 12/7/2026");
+    alert("so, i am so like sad rn or smth like that. i corrupted my server meaning i will have to rebuild EVERYTHING.\n\nWhat this means for you is that it will need to wait longer for TOSWG Network and the user counter will not load.\n\nSorry and IDK what else to say.\n\nI hope I will be done by 12/7/2026");
 
     try{
         const Res = await fetch(BackendURL + "/Poll");
