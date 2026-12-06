@@ -116,16 +116,13 @@ function LoadDisagree() {
 
 
 async function LoadPoll() {
-    try{
+    try {
         const Res = await fetch(BackendURL + "/Poll");
         const Poll = await Res.json();
 
-        if (Poll["Question"] == localStorage.getItem("TOSWGLastPoll")){
+        if (Poll["Question"] === localStorage.getItem("TOSWGLastPoll")) {
             LoadHome(false);
             return;
-        }
-        else{
-            localStorage.setItem("TOSWGLastPoll", Poll["Question"])
         }
 
         Content.innerHTML = `
@@ -140,49 +137,57 @@ async function LoadPoll() {
                 <br><button id="PollSkip">Don't Vote</button>
             </div>
         `;
-    }
-    catch{
-        alert("Failed to successfully contact TOSWG\nPlease check try again later.")
-        LoadHome(false);
-        return;
-    }
 
-    async function SubmitVote(Answer) {
-        const VoteRes = await fetch(BackendURL + "/Vote", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                Answer: Answer
-            })
-        });
+        async function SubmitVote(Answer) {
+            try {
+                const VoteRes = await fetch(BackendURL + "/Vote", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        Answer: Answer
+                    })
+                });
 
-        const Result = await VoteRes.json();
+                const Result = await VoteRes.json();
 
-        if (!VoteRes.ok) {
-            alert("failed to submit, all well");
-            return;
+                if (!VoteRes.ok) {
+                    alert("Failed to submit vote.");
+                    return;
+                }
+
+                localStorage.setItem("TOSWGLastPoll", Poll["Question"]);
+
+                Content.innerHTML = `
+                    <div class="InfoUI">
+                        <h1 style="color:yellow;">[ Poll ]</h1>
+                        Thanks for voting!
+                        <p>${Poll["Question"]}</p>
+                        <p>${Poll["Answers"][0]}: ${Result.Votes[0]}</p>
+                        <p>${Poll["Answers"][1]}: ${Result.Votes[1]}</p>
+                        <button onclick="LoadHome(false); Agreed = true;">Continue</button>
+                    </div>
+                `;
+            }
+            catch (Err) {
+                alert("Failed to submit vote.");
+            }
         }
 
-        Content.innerHTML = `
-            <div class="InfoUI">
-                <h1 style="color:yellow;">[ Poll ]</h1>
-                Thanks for voting!
-                <p>${Poll["Question"]}</p>
-                <p>${Poll["Answers"][0]}: ${Result.Votes[0]}</p>
-                <p>${Poll["Answers"][1]}: ${Result.Votes[1]}</p>
-                <button onclick="LoadHome(false); Agreed = true;">Continue</button>
-            </div>
-        `;
-    }
+        document.getElementById("PollAnswer0").onclick = () => SubmitVote(0);
+        document.getElementById("PollAnswer1").onclick = () => SubmitVote(1);
 
-    document.getElementById("PollAnswer0").onclick = () => SubmitVote(0);
-    document.getElementById("PollAnswer1").onclick = () => SubmitVote(1);
-    document.getElementById("PollSkip").onclick = () => {
-        LoadHome(false); 
-        Agreed = true;
-    };
+        document.getElementById("PollSkip").onclick = () => {
+            LoadHome(false);
+            Agreed = true;
+        };
+
+    }
+    catch {
+        alert("Failed to successfully contact TOSWG\nPlease try again later.");
+        LoadHome(false);
+    }
 }
 
 let DebugButton;
@@ -279,6 +284,7 @@ function DisplayHome() {
 
     Content.classList.add("GridLayout");
     var TempOptions = `[ ${Visitors} User${Visitors == 1 || Visitors == -1 ? "" : "s"} Online ]`;
+    TempOptions += `<a onclick="LoadSettings();">[ Settings ]</a>`;
     TempOptions += `<a onclick="LoadNetwork();">[ TOSWG Network ]</a>`;
     if (typeof TemporaryLink !== "undefined") if (TemporaryLink) TempOptions += `<a onclick='alert("Temporary links may shut down without notice!")'>[ Temporary Link ]</a>`;
     Options.innerHTML = TempOptions;
