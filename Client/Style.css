@@ -60,8 +60,7 @@ a {
     width: 100%;
     min-height: calc(100vh - 3vh);
 
-    padding: 15px;
-    padding-top: calc(3vh + 15px);
+    padding: calc(3vh + 15px) 15px 15px;
 
     box-sizing: border-box;
 }
@@ -89,8 +88,7 @@ a {
 
     transition: transform 0.15s ease;
 }
-
-.game:hover{
+.game:hover {
     transform: scale(1.06);
 }
 
@@ -114,23 +112,23 @@ a {
 
 .Warning {
     min-height: calc(100vh - 3vh - 30px);
-    
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    
+
     text-align: center;
 }
 
 .InfoUI {
     min-height: calc(100vh - 3vh - 30px);
-    
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    
+
     text-align: center;
 }
 
@@ -196,4 +194,312 @@ button {
     height: 250px;
 
     z-index: 999999;
+}
+
+/* network suff */
+.NHWrap {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 12px 40px;
+    box-sizing: border-box;
+}
+
+.NHHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 4px;
+}
+.NHHeader h1 {
+    margin: 0;
+    color: yellow;
+}
+.NHWho {
+    opacity: 0.6;
+    font-size: 0.9em;
+}
+
+.NHGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: start;
+}
+@media (max-width:760px) {
+    .NHGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.NHCol {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.NHPanel {
+    background: #1a1a1a;
+}
+.NHPanel.Alert {
+    border-color: yellow;
+}
+
+.NHPanelHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 2px solid #2c2c2c;
+    font-weight: bold;
+}
+.NHBadge {
+    font-size: 0.75em;
+}
+
+.NHBody {
+    padding: 6px;
+}
+
+.NHRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px;
+}
+
+.NHRow.Click {
+    cursor: pointer;
+}
+.NHRow.Click:hover {
+    background: #222;
+}
+
+.NHText {
+    flex: 1;
+    min-width: 0;
+}
+.NHTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+.NHName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.NHTime {
+    opacity: 0.5;
+    font-size: 0.75em;
+    flex-shrink: 0;
+}
+.NHText p {
+    margin: 2px 0 0;
+    opacity: 0.65;
+    font-size: 0.9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.NHActions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.NHPending {
+    opacity: 0.5;
+    font-size: 0.85em;
+}
+.NHEmpty {
+    padding: 18px 10px;
+    text-align: center;
+    opacity: 0.5;
+}
+
+.NHAdd {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 2px solid #2c2c2c;
+}
+.NHAdd input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    background: #111;
+    color: #fff;
+    border: 2px solid #333;
+    border-radius: 0;
+    font: inherit;
+    outline: none;
+}
+
+.DMPage {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0 10px 10px 10px;
+}
+
+.DMHeader {
+    flex-shrink: 0;
+    color: yellow;
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 10px 0;
+    margin-bottom: 6px;
+}
+
+.DMMessages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px 0;
+    background: #1a1a1a;
+}
+
+.DMEmpty {
+    opacity: 0.6;
+    padding: 10px 8px;
+}
+
+.DMMsg {
+    display: flex;
+    gap: 12px;
+    padding: 2px 8px;
+}
+
+.DMMsg:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.DMMsg.Start {
+    margin-top: 14px;
+    padding-top: 4px;
+}
+
+.DMMsg.Start:first-child,
+.DMDivider + .DMMsg.Start {
+    margin-top: 4px;
+}
+
+.DMGutter {
+    flex: 0 0 38px;
+    display: flex;
+    justify-content: center;
+}
+
+.DMAvatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #333;
+    color: #fff;
+    font-weight: bold;
+}
+
+.DMMsg.Mine .DMAvatar {
+    background: #660000;
+    color: yellow;
+}
+
+.DMBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.DMMeta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.DMName {
+    font-weight: bold;
+}
+
+.DMMsg.Mine .DMName {
+    color: yellow;
+}
+
+.DMTime {
+    font-size: 0.75em;
+    opacity: 0.5;
+}
+
+.DMText {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+.DMDivider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 8px 6px 8px;
+    font-size: 0.75em;
+    opacity: 0.55;
+}
+
+.DMDivider::before,
+.DMDivider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #333;
+}
+
+.DMPage .NetStatus {
+    flex-shrink: 0;
+    margin: 4px 0;
+}
+
+.DMComposer {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+}
+
+.DMComposer input {
+    flex: 1;
+}
+
+.DMGame {
+    padding: 15px;
+    background-color: white;
+    text-align: center;
+    color: #000;
+    width: fit-content;
+    max-width: 230px;
+    cursor: pointer;
+}
+
+.DMGame img {
+    max-width: 200px;
+    width: 100%;
+    display: block;
+}
+
+.DMMsg.Start {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.DMGameNotice {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.DMBody {
+    display: block;
 }
