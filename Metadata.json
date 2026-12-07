@@ -1441,13 +1441,69 @@
             
             "Title": "Bendy and the Inc Machine",
             "Icon": "BendyAndTheIncMachine/Icon.jpg",
-            "Author": "Rockstar Games",
+            "Author": "Joey Drew Studios",
             "Tags": [
                 "Port",
                 "Horror"
             ],
 
             "Base": "BendyAndTheIncMachine",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Slime Rancher",
+            "Icon": "SlimeRancher/Icon.png",
+            "Author": "Monomi Park",
+            "Tags": [
+                "Casual",
+                "Port"
+            ],
+
+            "Base": "SlimeRancher",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "The Oregon Trail",
+            "Icon": "TheOregonTrail/Icon.png",
+            "Author": "MMEC",
+            "Tags": [
+                "Port"
+            ],
+
+            "Base": "TheOregonTrail",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": false,
+            
+            "Title": "Line Rider",
+            "Icon": "LineRider/Icon.png",
+            "Author": "Slovenian artist and developer Boštjan Čadež",
+            "Tags": [
+                "Casual",
+                "Sandbox",
+                "Flash"
+            ],
+
+            "Base": "LineRider",
+            "Index": "index.html"
+        },
+        {
+            "Unlisted": true,
+            
+            "Title": "Line Rider",
+            "Icon": "BaldisBasicsTheUltraDecompile/Icon.png",
+            "Author": "SeenWonderAlex",
+            "Tags": [
+                "Survival",
+                "Horror"
+            ],
+
+            "Base": "BaldisBasicsTheUltraDecompile",
             "Index": "index.html"
         }
     ]
